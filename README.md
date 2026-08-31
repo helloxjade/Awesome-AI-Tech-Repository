@@ -1,28 +1,78 @@
-# Awesome-AI-Tech-Repository
-> A curated full-stack AI knowledge repository, systematically collecting official documentation, technical tutorials, open-source projects, academic papers, datasets and development tools, covering the whole technical path from basic mathematical foundation to large model engineering deployment.
+# Awesome AI Tech Repository
 
-## 📂 Catalog Navigation
-- [00_Base_Math_Python](./00_Base_Math_Python) | Mathematical foundation + Data science Python basics
-- [01_ML_Traditional](./01_ML_Traditional) | Classical machine learning algorithms & Scikit-learn official docs
-- [02_DL_DeepLearning](./02_DL_DeepLearning) | Deep learning theory + PyTorch/TensorFlow framework documents
-- [03_NLP](./03_NLP) | Natural Language Processing & pre-trained model materials
-- [04_CV_ComputerVision](./04_CV_ComputerVision) | Computer Vision、YOLO、OpenCV、OCR development resources
-- [05_LLM_LargeModel](./05_LLM_LargeModel) | Open-source large model, fine-tuning, quantization & inference documents
-- [06_RAG_Application](./06_RAG_Application) | RAG framework specification & practical development cases
-- [07_AI_Agent](./07_AI_Agent) | AI Agent, tool invocation & multi-agent development
-- [08_AI_Deploy_Engineer](./08_AI_Deploy_Engineer) | AI service containerization, TensorRT & production deployment practice
-- [09_Extra_Study](./09_Extra_Study) | Personal technical summaries & scattered learning notes
-- [10_Course_Books_Paper](./10_Course_Books_Paper) | Classic textbooks, open courses & top conference papers
-- [11_Dataset_Tools](./11_Dataset_Tools) | Public datasets, vector database & common AI development tools
+> A curated full-stack AI knowledge repository covering the path from mathematical foundations to large-model engineering and deployment.
 
-## 📌 Repository Specification
-1. Each subdirectory stores `Resource_List.md` uniformly, fixed format: `Resource Name | Official Document Link | Extended Tutorial | Supplementary Notes`
-2. No model weight files & oversized raw datasets stored in repo, only retain official download address to keep repository lightweight
-3. Resources sorted by `Beginner → Intermediate → Advanced` for progressive learning
+一套面向 AI 算法与大模型工程岗位的中文学习、复习和面试知识库。内容从数学与 Python 出发，覆盖机器学习、深度学习、NLP、计算机视觉、LLM、RAG、Agent 与模型部署。
 
-## 🤝 Contribution Rules
-- Submit resource demand or invalid link feedback via Issues;
-- Supplement high-quality resources by PR, check [CONTRIBUTING.md](./CONTRIBUTING.md) for detailed submission standards.
+> 本仓库强调“理解原理、能做取舍、可以落地”。资料会持续变化，涉及框架能力与模型指标时，请以对应官方文档为准。
 
-## 📄 License
-This repository follows [MIT License](./LICENSE), free for personal learning & non-commercial usage.
+## 如何使用
+
+- **系统学习**：按 00 → 08 顺序阅读，每章按 Theory → Practice → Interview 完成理解、实验与自测。
+- **面试冲刺**：从目标岗位对应章节的 Interview 开始；答题时说明原理、适用条件、局限与工程权衡。
+- **项目落地**：先查看 [项目实战路线](./PROJECTS.md)，再进入对应章节的 Practice。
+- **查漏补缺**：先尝试复述问题，再回到 Theory 定位知识缺口，不建议只背结论。
+
+## 快速入口
+
+- [项目实战路线](./PROJECTS.md)：从机器学习基线到可观测 Agent 服务的五个递进项目。
+- [术语表](./GLOSSARY.md)：集中查询常见缩写、指标与工程概念。
+- [贡献指南](./CONTRIBUTING.md)：新增内容、核验资料和提交改动的统一规范。
+
+## 学习路线
+
+| 路线 | 推荐顺序 | 适合人群 |
+| --- | --- | --- |
+| AI 入门 | 00 → 01 → 02 → 03/04 | 希望建立完整基础的学习者 |
+| 大模型应用 | 02 → 05 → 06 → 07 → 08 | LLM、RAG、Agent 开发者 |
+| 面试准备 | 对应章节 Interview → Theory → Resources | 算法与 AI 工程岗位候选人 |
+| 工程进阶 | 05 → 06/07 → 08 → 11 | 关注性能、可靠性和部署的工程师 |
+
+## 目录导航
+
+| 章节 | 主题 | 主要内容 | 状态 |
+| --- | --- | --- | --- |
+| [00](./00_Base_Math_Python/) | 数学与 Python | 线代、概率、优化、Python 工程基础 | 理论 + 面试 + 实践 |
+| [01](./01_ML_Traditional/) | 传统机器学习 | 监督学习、树模型、聚类、降维、评估 | 理论 + 面试 + 实践 |
+| [02](./02_DL_DeepLearning/) | 深度学习 | 反向传播、优化器、归一化、经典架构 | 理论 + 面试 + 实践 |
+| [03](./03_NLP/) | 自然语言处理 | 文本表示、序列任务、预训练语言模型 | 理论 + 面试 + 实践 |
+| [04](./04_CV_ComputerVision/) | 计算机视觉 | 分类、检测、分割、ViT、多模态基础 | 理论 + 面试 + 实践 |
+| [05](./05_LLM_LargeModel/) | 大语言模型 | 预训练、对齐、PEFT、量化与推理 | 理论 + 面试 + 实践 |
+| [06](./06_RAG_Application/) | RAG | 数据处理、召回、重排、生成与评估 | 理论 + 面试 + 实践 |
+| [07](./07_AI_Agent/) | AI Agent | 规划、记忆、工具、状态、安全与观测 | 理论 + 面试 + 实践 |
+| [08](./08_AI_Deploy_Engineer/) | 部署工程 | 导出、推理服务、压测、容器与排障 | 理论 + 面试 + 实践 |
+| [09](./09_Extra_Study/) | 拓展专题 | 多模态、强化学习、安全与系统能力 | 索引 |
+| [10](./10_Course_Books_Paper/) | 课程、书籍、论文 | 分阶段阅读清单与阅读方法 | 索引 |
+| [11](./11_Dataset_Tools/) | 数据集与工具 | 数据、实验、评测和工程工具 | 索引 |
+
+## 仓库规范
+
+- 核心章节统一包含 README、Theory、Interview、Practice 和 Resources。
+- 仓库不存放模型权重或大型原始数据，只保留合法来源和官方获取入口。
+- 资源优先引用论文、官方文档与官方仓库；新增内容遵循 [贡献指南](./CONTRIBUTING.md)。
+
+## 知识点的掌握标准
+
+一个主题至少应能回答四个问题：
+
+1. 它解决什么问题，核心假设是什么？
+2. 关键公式或数据流是什么？
+3. 与替代方案相比如何取舍？
+4. 在真实系统中如何评估、监控和排错？
+
+## 内容约定
+
+- 中文叙述配合英文术语，便于检索原始资料。
+- 公式中的符号会在附近解释；代码只展示关键机制，不替代完整工程。
+- Resources 优先收录论文、官方文档和官方仓库，并说明适用阶段。
+- 模型榜单、版本与价格变化快，不把短期排名写成长期结论。
+
+## 更新记录
+
+- **2026-08-31**：新增章节实践单、综合项目路线、术语表和贡献规范。
+- **2026-08-20**：补齐 00–11 第一版内容，统一章节结构并修复仓库内导航。
+- **2026-06-05**：初始化目录与面试资料。
+
+## License
+
+本仓库使用 [MIT License](./LICENSE)。
