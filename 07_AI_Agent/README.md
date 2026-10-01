@@ -14,6 +14,7 @@ Agent 是让模型在受控循环中读取状态、选择工具、观察结果�
 - [Interview.md](./Interview.md)：高频原理题与系统设计题。
 - [Practice.md](./Practice.md)：工具协议、状态恢复与对抗测试。
 - [Resources.md](./Resources.md)：论文、框架与官方指南。
+- [Engineering.md](./Engineering.md)：MCP、上下文工程与 Agent 评测实验。
 
 ## 实践检查
 

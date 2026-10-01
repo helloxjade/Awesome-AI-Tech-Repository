@@ -19,6 +19,16 @@
 | [OpenAI Cookbook](https://cookbook.openai.com/) | 模型、工具调用与评估示例 |
 | [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) | LLM 应用风险清单 |
 
+## 工程专题（2026-10-01 核验）
+
+| 资源 | 用途 |
+| --- | --- |
+| [MCP 官方架构](https://modelcontextprotocol.io/docs/learn/architecture) | 理解 Host、Client、Server 与工具/资源/模板的边界 |
+| [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | 学习按需检索、历史压缩与结构化笔记 |
+| [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) | 设计任务、评分器与重复运行的评测流程 |
+
+配套练习见 [Agent 工程补充](./Engineering.md)。
+
 ## 选型原则
 
 先用普通函数或状态机实现确定性流程，再把确实需要语言理解与动态决策的节点交给模型。框架应根据持久化、人工介入、调试和部署需求选择，而不是根据演示代码行数。

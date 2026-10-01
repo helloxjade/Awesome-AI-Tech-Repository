@@ -50,6 +50,16 @@
 5. 确认差异只包含本次目标相关内容。
 6. 使用简洁提交信息，例如：docs: expand RAG evaluation guide。
 
+在仓库根目录运行：
+
+```bash
+python3 scripts/check_links.py
+python3 -m unittest discover -s tests -v
+python3 examples/retrieval_baseline/demo.py --eval
+```
+
+GitHub Actions 在 push 和 pull request 时执行相同检查。链接脚本检查普通行内 Markdown 相对链接的文件或目录目标，不检查外部网址、页内锚点和引用式链接；这些仍需人工核验。
+
 ## 建议的改动粒度
 
 一次提交尽量解决一个清晰问题，例如“补充量化评估”或“修复章节导航”。大规模内容升级可按基础、应用和工程拆分，但同一批导航与目标文件应一起提交，避免产生失效链接。

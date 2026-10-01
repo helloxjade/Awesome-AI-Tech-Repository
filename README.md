@@ -1,10 +1,36 @@
 # Awesome AI Tech Repository
 
-> A curated full-stack AI knowledge repository covering the path from mathematical foundations to large-model engineering and deployment.
+> 中文 AI 学习与工程实践指南：从原理、面试到可复现的 RAG / Agent 实验。
 
-一套面向 AI 算法与大模型工程岗位的中文学习、复习和面试知识库。内容从数学与 Python 出发，覆盖机器学习、深度学习、NLP、计算机视觉、LLM、RAG、Agent 与模型部署。
+A Chinese AI learning and engineering guide, from ML foundations to LLM, RAG and agents, with interview questions and an offline retrieval experiment.
+
+面向 AI 入门学习者、算法岗位候选人与大模型应用开发者。覆盖数学、机器学习、深度学习、NLP、计算机视觉、LLM、RAG、Agent 与部署；核心章节按 **理论 → 实践 → 面试 → 一手资源** 组织。
 
 > 本仓库强调“理解原理、能做取舍、可以落地”。资料会持续变化，涉及框架能力与模型指标时，请以对应官方文档为准。
+
+## 先花十分钟跑起来
+
+[离线检索与评测实验](./examples/retrieval_baseline/README.md)：8 张中文知识卡片、9 个带证据标签的问题、BM25 检索、来源回溯与 Recall/MRR 评测。Python 3.11+ 即可运行，无需 API Key、模型下载或 GPU。
+
+```bash
+git clone https://github.com/helloxjade/Awesome-AI-Tech-Repository.git
+cd Awesome-AI-Tech-Repository
+python3 examples/retrieval_baseline/demo.py --query "RAG 如何评估召回？"
+python3 examples/retrieval_baseline/demo.py --eval
+```
+
+输出包含检索证据、来源路径和评测指标。示例保留改写问题召回失败、无答案问题误召回的案例，便于理解指标与真实可回答性之间的差别。
+
+## 按你现在的问题找内容
+
+| 你想解决的问题 | 从哪里开始 | 可以完成什么 |
+| --- | --- | --- |
+| 刚入门，不知道学习顺序 | [数学与 Python](./00_Base_Math_Python/README.md) → [机器学习](./01_ML_Traditional/README.md) | 建立基础与第一个评估基线 |
+| 准备大模型工程面试 | [LLM 面试](./05_LLM_LargeModel/Interview.md) · [RAG 面试](./06_RAG_Application/Interview.md) · [Agent 面试](./07_AI_Agent/Interview.md) | 练习原理、选型与系统设计 |
+| RAG 回答错了，怎样定位 | [RAG 理论](./06_RAG_Application/Theory.md) · [检索实验](./examples/retrieval_baseline/README.md) | 区分检索失败与生成失败 |
+| MCP 怎么接入，Agent 怎么评测 | [Agent 工程补充](./07_AI_Agent/Engineering.md) | 设计接入边界、上下文实验与评分规则 |
+| 推理服务慢或显存不够 | [LLM 理论](./05_LLM_LargeModel/Theory.md) · [部署实践](./08_AI_Deploy_Engineer/Practice.md) | 分析 KV Cache、延迟与吞吐 |
+| 想做一个能展示的项目 | [五个项目实战路线](./PROJECTS.md) | 按步骤、指标与验收清单完成项目 |
 
 ## 如何使用
 
@@ -69,10 +95,13 @@
 
 ## 更新记录
 
+- **2026-10-01**：新增可运行的离线检索评测实验、MCP/上下文工程/Agent 评测专题、问题导航与自动检查。
 - **2026-08-31**：新增章节实践单、综合项目路线、术语表和贡献规范。
 - **2026-08-20**：补齐 00–11 第一版内容，统一章节结构并修复仓库内导航。
 - **2026-06-05**：初始化目录与面试资料。
 
 ## License
+
+如果这里的解释或实验帮你解决了问题，欢迎 star 收藏，也欢迎用 Issue 提交具体的错误样例，或按 [贡献指南](./CONTRIBUTING.md) 补充可验证的内容。
 
 本仓库使用 [MIT License](./LICENSE)。

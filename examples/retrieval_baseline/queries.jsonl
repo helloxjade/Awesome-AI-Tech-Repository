@@ -1,0 +1,9 @@
+{"query":"RAG 如何评估召回？","relevant_ids":["rag-eval"]}
+{"query":"分块 overlap 有什么成本？","relevant_ids":["rag-chunk"]}
+{"query":"权限过滤和删除文档时缓存怎么处理？","relevant_ids":["rag-access"]}
+{"query":"Agent 写操作超时后如何重试？","relevant_ids":["agent-retry"]}
+{"query":"LoRA 微调之前要做什么基线？","relevant_ids":["llm-lora"]}
+{"query":"KV Cache 显存随什么增长？","relevant_ids":["llm-cache"]}
+{"query":"怎样衡量查找遗漏程度？","relevant_ids":["rag-eval"]}
+{"query":"天气预报","relevant_ids":[]}
+{"query":"公司报销权限如何申请？","relevant_ids":[]}

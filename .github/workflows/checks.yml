@@ -1,0 +1,23 @@
+name: Repository checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check local Markdown links
+        run: python3 scripts/check_links.py
+      - name: Test retrieval and metric definitions
+        run: python3 -m unittest discover -s tests -v
+      - name: Run the offline evaluation
+        run: python3 examples/retrieval_baseline/demo.py --eval

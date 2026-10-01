@@ -1,0 +1,8 @@
+{"id":"rag-eval","title":"RAG 召回评估","text":"检索评估使用 Recall@k 与 MRR。Recall@k 测量相关证据覆盖比例，MRR 关注首个相关结果的排名。生成正确性需要单独评测。","source":"06_RAG_Application/Theory.md"}
+{"id":"rag-chunk","title":"RAG 分块策略","text":"分块要保留标题、段落、来源和文档版本。比较固定长度与结构化分块，用目标问题评估召回质量。overlap 会增加重复与索引成本。","source":"06_RAG_Application/Theory.md"}
+{"id":"rag-access","title":"RAG 权限过滤","text":"检索阶段按用户权限过滤文档，缓存也要隔离身份。删除文档后更新索引与缓存。不能只依赖提示词要求模型保密。","source":"06_RAG_Application/Theory.md"}
+{"id":"agent-retry","title":"Agent 幂等与重试","text":"写操作使用稳定幂等键。超时且执行结果未知时先查询外部状态，避免重试产生重复副作用。权限错误应停止。","source":"07_AI_Agent/Theory.md"}
+{"id":"agent-context","title":"Agent 上下文预算","text":"上下文保留目标、约束、证据、工具结果和未完成步骤。长任务将状态结构化保存，摘要后验证关键约束未丢失。","source":"07_AI_Agent/Engineering.md"}
+{"id":"llm-lora","title":"LoRA 参数高效微调","text":"LoRA 用低秩矩阵表示权重更新，训练少量参数。微调前建立 prompting 与 RAG 基线，同时测量领域质量和通用能力回归。","source":"05_LLM_LargeModel/Theory.md"}
+{"id":"llm-cache","title":"KV Cache 推理显存","text":"自回归推理缓存历史 Key 和 Value。KV Cache 内存随批大小、序列长度、层数、KV 头数、头维度和元素字节数增长。","source":"05_LLM_LargeModel/Theory.md"}
+{"id":"deploy-latency","title":"推理服务延迟","text":"压测记录输入分布、并发、预热和硬件。分别报告 TTFT、TPOT、吞吐与 p95 延迟，分解排队和模型计算耗时。","source":"08_AI_Deploy_Engineer/Theory.md"}
