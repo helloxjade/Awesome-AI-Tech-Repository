@@ -50,7 +50,7 @@ BM25 使用词频、文档频率与长度归一化，参数为 k1=1.5、b=0.75�
 ## 验证
 
 ```bash
-python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -p 'test_retrieval.py' -v
 ```
 
 [返回总目录](../../README.md)

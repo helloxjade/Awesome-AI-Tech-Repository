@@ -1,5 +1,9 @@
 # LLM 实践
 
+## 先手写五个核心机制
+
+运行 [NumPy 手写实验](../examples/llm_from_scratch/README.md)，再尝试脱离答案实现 Attention、MHA、RoPE、RMSNorm 和 LoRA。先写出输入输出形状，再用标量参考、因果性、旋转不变量和合并等价性验证结果。训练数值和性能问题可对照 [排障手册](../08_AI_Deploy_Engineer/Troubleshooting.md)。
+
 ## 实验一：Prompt 与评测基线
 
 **目标**：在决定微调前确认模型现有能力。
@@ -12,6 +16,8 @@
 **验收**：不只报告平均分；列出改进样本、退化样本和未解决错误。
 
 ## 实验二：LoRA 参数与显存估算
+
+先运行 [手写 LoRA 训练](../examples/llm_from_scratch/TRAINING.md)，验证梯度与合并，再估算参数和显存。推理侧可用 [KV Cache 解码实验](../examples/llm_from_scratch/CACHE.md) 理解缓存增长，用 [显存预算工具](../08_AI_Deploy_Engineer/Memory_Budget.md) 练习容量计算。
 
 选择一个公开模型配置，列出目标线性层的 \(d_{in}\)、\(d_{out}\)、数量和 rank，计算 LoRA 参数总量及相对比例。进一步估算可训练参数、梯度和优化器状态内存。
 

@@ -6,6 +6,8 @@
 | [ONNX Runtime](https://onnxruntime.ai/docs/) | 跨平台推理与性能调优 | 通用部署 |
 | [TensorRT](https://docs.nvidia.com/deeplearning/tensorrt/) | NVIDIA GPU 图优化与推理 | GPU 优化 |
 | [TensorRT-LLM](https://nvidia.github.io/TensorRT-LLM/) | NVIDIA GPU 上的 LLM 推理 | LLM 部署 |
+| [vLLM](https://docs.vllm.ai/) | 高吞吐 LLM 服务：PagedAttention、连续批处理、推测解码、PD 分离 | LLM 部署 |
+| [SGLang](https://docs.sglang.ai/) | 高性能 LLM 服务与 RadixAttention 前缀复用，面向 Agent 与结构化生成 | LLM 部署 |
 | [Triton Inference Server](https://docs.nvidia.com/deeplearning/triton-inference-server/) | 模型服务、批处理与指标 | 服务化 |
 | [PyTorch Profiler](https://docs.pytorch.org/tutorials/recipes/recipes/profiler_recipe.html) | CPU/GPU 性能分析 | 排障 |
 | [Prometheus](https://prometheus.io/docs/introduction/overview/) | 指标采集与告警 | 可观测性 |

@@ -15,9 +15,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Install CPU example dependency
+        run: python3 -m pip install -r examples/llm_from_scratch/requirements.txt
       - name: Check local Markdown links
         run: python3 scripts/check_links.py
-      - name: Test retrieval and metric definitions
+      - name: Test algorithms, cache estimates and retrieval metrics
         run: python3 -m unittest discover -s tests -v
+      - name: Run LLM forward examples
+        run: python3 examples/llm_from_scratch/demo.py
+      - name: Run KV cache estimate
+        run: python3 examples/llm_from_scratch/kv_cache.py
+      - name: Run manual LoRA training
+        run: python3 -m examples.llm_from_scratch.lora_training
+      - name: Run cached decoder consistency experiment
+        run: python3 -m examples.llm_from_scratch.cache_decode
+      - name: Run training pitfall experiments
+        run: python3 -m examples.training_pitfalls.demo
+      - name: Check exercise reference answers
+        run: python3 -m exercises.check_answers --reference
+      - name: Run logical memory budget
+        run: python3 scripts/estimate_memory.py
       - name: Run the offline evaluation
         run: python3 examples/retrieval_baseline/demo.py --eval

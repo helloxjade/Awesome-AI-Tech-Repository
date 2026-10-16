@@ -1,35 +1,55 @@
 # Awesome AI Tech Repository
 
-> 中文 AI 学习与工程实践指南：从原理、面试到可复现的 RAG / Agent 实验。
+> 中文 AI 学习与工程指南：23 道大模型面试题、5 个核心机制手写实现、训练与推理排障。
 
-A Chinese AI learning and engineering guide, from ML foundations to LLM, RAG and agents, with interview questions and an offline retrieval experiment.
+A Chinese AI learning and engineering guide with 20 LLM interview questions, 5 NumPy implementations, and training/inference troubleshooting.
 
 面向 AI 入门学习者、算法岗位候选人与大模型应用开发者。覆盖数学、机器学习、深度学习、NLP、计算机视觉、LLM、RAG、Agent 与部署；核心章节按 **理论 → 实践 → 面试 → 一手资源** 组织。
 
 > 本仓库强调“理解原理、能做取舍、可以落地”。资料会持续变化，涉及框架能力与模型指标时，请以对应官方文档为准。
 
-## 先花十分钟跑起来
+## 从这三个入口开始
 
-[离线检索与评测实验](./examples/retrieval_baseline/README.md)：8 张中文知识卡片、9 个带证据标签的问题、BM25 检索、来源回溯与 Recall/MRR 评测。Python 3.11+ 即可运行，无需 API Key、模型下载或 GPU。
+- **[23 道精选面试题](./05_LLM_LargeModel/Interview.md)**：简答、公式或例子、追问与常见错误，覆盖 Attention、KV Cache、LoRA、训练与评估。
+- **[5 个核心机制手写实现](./examples/llm_from_scratch/README.md)**：Attention、MHA、RoPE、RMSNorm、LoRA；NumPy + CPU 即可运行，附形状与数学正确性测试。
+- **[训练与推理排障手册](./08_AI_Deploy_Engineer/Troubleshooting.md)**：NaN、OOM、微调能力回归、吞吐低、首 token 慢，每类给出检查顺序与回归验证。
+
+先运行手写示例，Python 3.11+，无需模型下载、GPU 或 API Key。以下使用 macOS/Linux 命令；Windows 激活方式见 [示例说明](./examples/llm_from_scratch/README.md)。
 
 ```bash
 git clone https://github.com/helloxjade/Awesome-AI-Tech-Repository.git
 cd Awesome-AI-Tech-Repository
-python3 examples/retrieval_baseline/demo.py --query "RAG 如何评估召回？"
-python3 examples/retrieval_baseline/demo.py --eval
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r examples/llm_from_scratch/requirements.txt
+python examples/llm_from_scratch/demo.py
 ```
 
-输出包含检索证据、来源路径和评测指标。示例保留改写问题召回失败、无答案问题误召回的案例，便于理解指标与真实可回答性之间的差别。
+输出包含每个机制的张量形状、因果掩码效果、RoPE 范数误差与 LoRA 合并误差。学习顺序与阶段验收见 [学习路线与速查](./ROADMAP.md)。
+
+## 从“写对公式”到“验证行为”
+
+| 继续做什么 | 可以看到什么 |
+| --- | --- |
+| [手写 LoRA 训练](./examples/llm_from_scratch/TRAINING.md) | 自己算梯度，用有限差分核验；比较 rank 与初始化对留出误差的影响 |
+| [KV Cache 解码实验](./examples/llm_from_scratch/CACHE.md) | RoPE、缓存和掩码串成小解码器，验证整段/分块/逐 token 输出一致 |
+| [工程陷阱实验室](./examples/training_pitfalls/README.md) | 复现实体划分的 100% 假象、padding 分母错误与累积梯度误权重 |
+| [推理显存预算](./08_AI_Deploy_Engineer/Memory_Budget.md) | 拆开权重、单序列缓存与预留，解释逻辑容量为什么不等于服务并发 |
+
+想检查自己是否真正会写，可以从 [五道留白练习](./exercises/README.md) 开始；完整命令与实验边界见 [实验目录](./examples/README.md)。
 
 ## 按你现在的问题找内容
 
 | 你想解决的问题 | 从哪里开始 | 可以完成什么 |
 | --- | --- | --- |
 | 刚入门，不知道学习顺序 | [数学与 Python](./00_Base_Math_Python/README.md) → [机器学习](./01_ML_Traditional/README.md) | 建立基础与第一个评估基线 |
-| 准备大模型工程面试 | [LLM 面试](./05_LLM_LargeModel/Interview.md) · [RAG 面试](./06_RAG_Application/Interview.md) · [Agent 面试](./07_AI_Agent/Interview.md) | 练习原理、选型与系统设计 |
+| 准备大模型工程面试 | [23 道精选题与追问](./05_LLM_LargeModel/Interview.md) · [Agent 面试](./07_AI_Agent/Interview.md) | 练习原理、计算题与系统设计 |
+| 原理看懂了，但写不出来 | [五个手写实现](./examples/llm_from_scratch/README.md) | 验证张量变换、掩码和公式 |
+| 不想只看答案，想自行验收 | [留白练习](./exercises/README.md) · [手写训练](./examples/llm_from_scratch/TRAINING.md) | 用不变量和梯度检查验证理解 |
+| 训练 loss 很好，结果却不可信 | [工程陷阱实验室](./examples/training_pitfalls/README.md) | 核对划分单位、损失分母与累积权重 |
 | RAG 回答错了，怎样定位 | [RAG 理论](./06_RAG_Application/Theory.md) · [检索实验](./examples/retrieval_baseline/README.md) | 区分检索失败与生成失败 |
 | MCP 怎么接入，Agent 怎么评测 | [Agent 工程补充](./07_AI_Agent/Engineering.md) | 设计接入边界、上下文实验与评分规则 |
-| 推理服务慢或显存不够 | [LLM 理论](./05_LLM_LargeModel/Theory.md) · [部署实践](./08_AI_Deploy_Engineer/Practice.md) | 分析 KV Cache、延迟与吞吐 |
+| 训练 NaN、推理慢或显存不够 | [排障手册](./08_AI_Deploy_Engineer/Troubleshooting.md) · [KV Cache 计算](./examples/llm_from_scratch/README.md) | 定位异常阶段，验证修复 |
 | 想做一个能展示的项目 | [五个项目实战路线](./PROJECTS.md) | 按步骤、指标与验收清单完成项目 |
 
 ## 如何使用
@@ -41,6 +61,8 @@ python3 examples/retrieval_baseline/demo.py --eval
 
 ## 快速入口
 
+- [学习路线与速查](./ROADMAP.md)：三条目标路线、架构图和公式速查。
+- [可复现实验目录](./examples/README.md)：前向、训练、缓存解码、工程反例、显存预算与练习验收。
 - [项目实战路线](./PROJECTS.md)：从机器学习基线到可观测 Agent 服务的五个递进项目。
 - [术语表](./GLOSSARY.md)：集中查询常见缩写、指标与工程概念。
 - [贡献指南](./CONTRIBUTING.md)：新增内容、核验资料和提交改动的统一规范。
@@ -63,10 +85,10 @@ python3 examples/retrieval_baseline/demo.py --eval
 | [02](./02_DL_DeepLearning/) | 深度学习 | 反向传播、优化器、归一化、经典架构 | 理论 + 面试 + 实践 |
 | [03](./03_NLP/) | 自然语言处理 | 文本表示、序列任务、预训练语言模型 | 理论 + 面试 + 实践 |
 | [04](./04_CV_ComputerVision/) | 计算机视觉 | 分类、检测、分割、ViT、多模态基础 | 理论 + 面试 + 实践 |
-| [05](./05_LLM_LargeModel/) | 大语言模型 | 预训练、对齐、PEFT、量化与推理 | 理论 + 面试 + 实践 |
+| [05](./05_LLM_LargeModel/) | 大语言模型 | 预训练、对齐、PEFT、量化与推理 | 23 道精选题 + 5 个手写实现 |
 | [06](./06_RAG_Application/) | RAG | 数据处理、召回、重排、生成与评估 | 理论 + 面试 + 实践 |
 | [07](./07_AI_Agent/) | AI Agent | 规划、记忆、工具、状态、安全与观测 | 理论 + 面试 + 实践 |
-| [08](./08_AI_Deploy_Engineer/) | 部署工程 | 导出、推理服务、压测、容器与排障 | 理论 + 面试 + 实践 |
+| [08](./08_AI_Deploy_Engineer/) | 部署工程 | 导出、推理服务、压测、容器与排障 | 理论 + 面试 + 实践 + 排障手册 |
 | [09](./09_Extra_Study/) | 拓展专题 | 多模态、强化学习、安全与系统能力 | 索引 |
 | [10](./10_Course_Books_Paper/) | 课程、书籍、论文 | 分阶段阅读清单与阅读方法 | 索引 |
 | [11](./11_Dataset_Tools/) | 数据集与工具 | 数据、实验、评测和工程工具 | 索引 |
@@ -95,6 +117,8 @@ python3 examples/retrieval_baseline/demo.py --eval
 
 ## 更新记录
 
+- **2026-10-15**：新增 LLM 推理服务调度（连续批处理、推测解码、PD 分离与多轮 KV 传输）、3 道推理服务面试题与 vLLM/SGLang 资源。
+- **2026-10-03**：扩写 20 道大模型面试题；新增 5 个前向实现、手写 LoRA 训练、缓存解码、工程陷阱实验、留白练习、显存预算、排障手册与学习路线。
 - **2026-10-01**：新增可运行的离线检索评测实验、MCP/上下文工程/Agent 评测专题、问题导航与自动检查。
 - **2026-08-31**：新增章节实践单、综合项目路线、术语表和贡献规范。
 - **2026-08-20**：补齐 00–11 第一版内容，统一章节结构并修复仓库内导航。

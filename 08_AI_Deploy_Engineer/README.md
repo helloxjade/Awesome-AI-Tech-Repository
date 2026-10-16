@@ -14,6 +14,8 @@
 - [Interview.md](./Interview.md)：工程原理题和系统设计题。
 - [Practice.md](./Practice.md)：一致性校验、服务压测与灰度演练。
 - [Resources.md](./Resources.md)：官方运行时、服务框架和性能工具。
+- [Troubleshooting.md](./Troubleshooting.md)：NaN、OOM、微调回归、吞吐低与首 token 慢的检查顺序。
+- [Memory_Budget.md](./Memory_Budget.md)：可运行的权重/KV 显存估算与容量边界。
 
 ## 实践检查
 

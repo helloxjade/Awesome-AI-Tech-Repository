@@ -1,5 +1,10 @@
 # 深度学习实践
 
+## 可运行的训练与数值练习
+
+- [手写 LoRA 训练](../examples/llm_from_scratch/TRAINING.md)：手工链式法则、有限差分、SGD 与留出误差。
+- [工程陷阱实验室](../examples/training_pitfalls/README.md)：padding 损失分母和不等长 micro-batch 的累积梯度。
+
 ## 实验一：最小训练循环
 
 **目标**：不依赖高级 Trainer，理解一次训练的完整状态变化。

@@ -52,13 +52,25 @@
 
 在仓库根目录运行：
 
+使用 [手写示例](./examples/llm_from_scratch/README.md) 的虚拟环境；完整测试集需要 NumPy。
+
 ```bash
-python3 scripts/check_links.py
-python3 -m unittest discover -s tests -v
-python3 examples/retrieval_baseline/demo.py --eval
+python -m pip install -r examples/llm_from_scratch/requirements.txt
+python scripts/check_links.py
+python -m unittest discover -s tests -v
+python examples/llm_from_scratch/demo.py
+python examples/llm_from_scratch/kv_cache.py
+python -m examples.llm_from_scratch.lora_training
+python -m examples.llm_from_scratch.cache_decode
+python -m examples.training_pitfalls.demo
+python -m exercises.check_answers --reference
+python scripts/estimate_memory.py
+python examples/retrieval_baseline/demo.py --eval
 ```
 
 GitHub Actions 在 push 和 pull request 时执行相同检查。链接脚本检查普通行内 Markdown 相对链接的文件或目录目标，不检查外部网址、页内锚点和引用式链接；这些仍需人工核验。
+
+`exercises/starter.py` 是留白练习，默认不通过作答检查；CI 使用参考答案。新增实验需注明任务/数据假设，保留实际运行环境，并给出独立参考或不变量检查。合成误差、逻辑计算量与显存估算不能写成真实模型或 GPU 压测结论。
 
 ## 建议的改动粒度
 
