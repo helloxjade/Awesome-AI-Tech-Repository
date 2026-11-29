@@ -117,6 +117,7 @@ python examples/llm_from_scratch/demo.py
 
 ## 更新记录
 
+- **2026-11-29**：补充 [LLM 后训练的采样偏差](./05_LLM_LargeModel/Theory.md#采样引擎与训练器的策略差异)、[RAG 多跳证据与引用评估](./06_RAG_Application/Practice.md#实验四多跳证据与引用评估)、[Agent 多轮可靠性评测](./07_AI_Agent/Engineering.md#5-多轮任务的可靠性评测) 和 [分层 KV 缓存压测](./08_AI_Deploy_Engineer/Practice.md#实验四分层-kv-缓存压测)。
 - **2026-10-15**：新增 LLM 推理服务调度（连续批处理、推测解码、PD 分离与多轮 KV 传输）、3 道推理服务面试题与 vLLM/SGLang 资源。
 - **2026-10-03**：扩写 20 道大模型面试题；新增 5 个前向实现、手写 LoRA 训练、缓存解码、工程陷阱实验、留白练习、显存预算、排障手册与学习路线。
 - **2026-10-01**：新增可运行的离线检索评测实验、MCP/上下文工程/Agent 评测专题、问题导航与自动检查。
